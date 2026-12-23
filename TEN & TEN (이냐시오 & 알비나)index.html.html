@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이냐시오 ♡ 알비나의 TEN & TEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff9f6;
+      --bg-card: #ffffff;
+      --rose-light: #fce8eb;
+      --rose-soft: #f7c8d0;
+      --rose-main: #d97b8b;
+      --rose-dark: #9c4355;
+      --burgundy: #6e2b3a;
+      --text-main: #3d2c30;
+      --text-muted: #7c666b;
+      --border: #f0d7dc;
+      --shadow: 0 8px 24px rgba(156, 67, 85, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: linear-gradient(135deg, #fff6f7 0%, #fffbf5 50%, #fdf0f3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff2f4 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    header .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--rose-dark);
+      background: var(--rose-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-family: 'Gowun Batang', serif;
+      font-size: 28px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--rose-main);
+      color: var(--rose-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--rose-main);
+      color: #fff;
+      border-color: var(--rose-main);
+      box-shadow: 0 4px 12px rgba(217, 123, 139, 0.35);
+    }
+
+    .tab-btn.add-btn {
+      background: var(--rose-light);
+      color: var(--rose-dark);
+      border-style: dashed;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-card .value {
+      font-family: 'Gowun Batang', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3ecee;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-pill.done {
+      background: #e6f4ea;
+      color: #2c6e49;
+    }
+
+    .progress-wrap {
+      background: var(--rose-light);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #e796a4 0%, #c95b71 100%);
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid #f4e4e7;
+    }
+
+    th {
+      background: #fff4f6;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    textarea, input[type="text"], input[type="date"], select {
+      width: 100%;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fffcfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--rose-main);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--rose-dark);
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--rose-main);
+      cursor: pointer;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .meta-row label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .prompt-banner {
+      background: #fff4f6;
+      border-left: 4px solid var(--rose-main);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--burgundy);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--rose-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--rose-light);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">COUPLE DIARY & CONVERSATION PLANNER</div>
+      <h1>이냐시오 ♡ 알비나의 TEN & TEN</h1>
+      <p>10분 글 쓰고, 10분 대화하자 · 우리 둘만의 따뜻한 기록장</p>
+    </header>
+
+    <div class="tabs-bar" id="tabsBar"></div>
+
+    <!-- 요약 대시보드 -->
+    <div id="dashboardView">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="label">전체 진행률</div>
+          <div class="value" id="kpiOverall">0%</div>
+          <div class="progress-wrap"><div class="progress-fill" id="kpiOverallBar"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">총 기록 일수</div>
+          <div class="value" id="kpiDays">0일</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">이냐시오 작성 완료</div>
+          <div class="value" id="kpiIgnacio">0건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">알비나 작성 완료</div>
+          <div class="value" id="kpiAlbina">0건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">10분 대화 완료</div>
+          <div class="value" id="kpiTalk">0회</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">날짜별 진행 현황</div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>날짜 탭</th>
+                <th>이냐시오</th>
+                <th>알비나</th>
+                <th>10분 대화</th>
+                <th>진행률</th>
+                <th>오늘의 한 줄 요약</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 날짜별 상세 뷰 -->
+    <div id="dayView" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span id="dayTitleText">날짜</span>
+            <span class="status-pill" id="dayProgressPill">0%</span>
+          </div>
+          <input type="date" id="dayDateInput" style="width:auto;" />
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="dayProgressBar"></div></div>
+      </div>
+
+      <div class="prompt-banner">💌 오늘 내가 하고 싶은 말은..</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">이냐시오의 10분 글쓰기 <span class="status-pill" id="ignacioStatus">대기</span></div>
+          <label class="check-label">
+            <input type="checkbox" id="ignacioDone" /> 작성 완료
+          </label>
+        </div>
+        <textarea id="ignacioText" placeholder="이냐시오, 오늘 알비나에게 하고 싶은 이야기를 편하게 적어주세요..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">알비나의 10분 글쓰기 <span class="status-pill" id="albinaStatus">대기</span></div>
+          <label class="check-label">
+            <input type="checkbox" id="albinaDone" /> 작성 완료
+          </label>
+        </div>
+        <textarea id="albinaText" placeholder="알비나, 오늘 이냐시오에게 하고 싶은 이야기를 편하게 적어주세요..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">10분 대화 완료 & 소감 <span class="status-pill" id="talkStatus">대기</span></div>
+          <label class="check-label">
+            <input type="checkbox" id="talkDone" /> 대화 완료
+          </label>
+        </div>
+        <textarea id="talkNotes" placeholder="오늘 나눈 10분 대화 중 기억에 남는 말이나 다짐을 적어보세요..."></textarea>
+        <div class="meta-row">
+          <div>
+            <label>오늘의 한 줄 요약</label>
+            <input type="text" id="oneLineSummary" placeholder="예: 서로의 하루를 따뜻하게 응원한 밤" />
+          </div>
+          <div>
+            <label>최종 작성자 확인</label>
+            <select id="authorSelect">
+              <option value="이냐시오">이냐시오</option>
+              <option value="알비나">알비나</option>
+              <option value="이냐시오 ♡ 알비나 함께">이냐시오 ♡ 알비나 함께</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="action-btn" onclick="exportJSON()">기록 백업(JSON 저장)</button>
+      <button class="action-btn" onclick="document.getElementById('importFile').click()">기록 불러오기</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ten_and_ten_couple_data_v1';
+    const defaultData = {
+      days: [
+        { id: '2026-12-23', label: '12월 23일', date: '2026-12-23', ignacioText: '', ignacioDone: false, albinaText: '', albinaDone: false, talkNotes: '', talkDone: false, oneLineSummary: '', author: '이냐시오 ♡ 알비나 함께' },
+        { id: '2026-12-24', label: '12월 24일', date: '2026-12-24', ignacioText: '', ignacioDone: false, albinaText: '', albinaDone: false, talkNotes: '', talkDone: false, oneLineSummary: '', author: '이냐시오 ♡ 알비나 함께' },
+        { id: '2026-12-25', label: '12월 25일', date: '2026-12-25', ignacioText: '', ignacioDone: false, albinaText: '', albinaDone: false, talkNotes: '', talkDone: false, oneLineSummary: '', author: '이냐시오 ♡ 알비나 함께' }
+      ]
+    };
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function calcDayProgress(d) {
+      const done = (d.ignacioDone ? 1 : 0) + (d.albinaDone ? 1 : 0) + (d.talkDone ? 1 : 0);
+      return Math.round((done / 3) * 100);
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabsBar');
+      bar.innerHTML = '';
+      const dashBtn = document.createElement('button');
+      dashBtn.className = 'tab-btn' + (currentTab === 'dashboard' ? ' active' : '');
+      dashBtn.textContent = '요약 (대시보드)';
+      dashBtn.onclick = () => { currentTab = 'dashboard'; render(); };
+      bar.appendChild(dashBtn);
+
+      state.days.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (currentTab === d.id ? ' active' : '');
+        btn.textContent = d.label;
+        btn.onclick = () => { currentTab = d.id; render(); };
+        bar.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'tab-btn add-btn';
+      addBtn.textContent = '+ 새 날짜 추가';
+      addBtn.onclick = addNewDay;
+      bar.appendChild(addBtn);
+    }
+
+    function addNewDay() {
+      const label = prompt('추가할 날짜 탭 이름을 입력하세요 (예: 12월 26일)');
+      if (!label) return;
+      const id = 'day-' + Date.now();
+      state.days.push({
+        id, label: label.trim(), date: '', ignacioText: '', ignacioDone: false,
+        albinaText: '', albinaDone: false, talkNotes: '', talkDone: false,
+        oneLineSummary: '', author: '이냐시오 ♡ 알비나 함께'
+      });
+      saveState();
+      currentTab = id;
+      render();
+    }
+
+    function renderDashboard() {
+      const totalDays = state.days.length;
+      const totalChecks = totalDays * 3;
+      let igDone = 0, alDone = 0, tkDone = 0;
+      const tbody = document.getElementById('summaryTableBody');
+      tbody.innerHTML = '';
+
+      state.days.forEach(d => {
+        if (d.ignacioDone) igDone++;
+        if (d.albinaDone) alDone++;
+        if (d.talkDone) tkDone++;
+        const pct = calcDayProgress(d);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${d.label}</strong></td>
+          <td><span class="status-pill ${d.ignacioDone ? 'done' : ''}">${d.ignacioDone ? '완료' : '대기'}</span></td>
+          <td><span class="status-pill ${d.albinaDone ? 'done' : ''}">${d.albinaDone ? '완료' : '대기'}</span></td>
+          <td><span class="status-pill ${d.talkDone ? 'done' : ''}">${d.talkDone ? '완료' : '대기'}</span></td>
+          <td><strong>${pct}%</strong></td>
+          <td style="text-align:left; color:var(--text-muted);">${d.oneLineSummary || '-'}</td>
+        `;
+        tr.style.cursor = 'pointer';
+        tr.onclick = () => { currentTab = d.id; render(); };
+        tbody.appendChild(tr);
+      });
+
+      const overall = totalChecks ? Math.round(((igDone + alDone + tkDone) / totalChecks) * 100) : 0;
+      document.getElementById('kpiOverall').textContent = overall + '%';
+      document.getElementById('kpiOverallBar').style.width = overall + '%';
+      document.getElementById('kpiDays').textContent = totalDays + '일';
+      document.getElementById('kpiIgnacio').textContent = igDone + '건';
+      document.getElementById('kpiAlbina').textContent = alDone + '건';
+      document.getElementById('kpiTalk').textContent = tkDone + '회';
+    }
+
+    function bindDayField(day, elId, prop, isCheck = false) {
+      const el = document.getElementById(elId);
+      if (isCheck) {
+        el.checked = !!day[prop];
+        el.onchange = () => { day[prop] = el.checked; saveState(); renderDay(day); };
+      } else {
+        el.value = day[prop] || '';
+        el.oninput = () => { day[prop] = el.value; saveState(); };
+      }
+    }
+
+    function renderDay(d) {
+      document.getElementById('dayTitleText').textContent = d.label;
+      const pct = calcDayProgress(d);
+      document.getElementById('dayProgressPill').textContent = pct + '%';
+      document.getElementById('dayProgressBar').style.width = pct + '%';
+
+      const setPill = (id, done) => {
+        const el = document.getElementById(id);
+        el.textContent = done ? '완료' : '대기';
+        el.className = 'status-pill' + (done ? ' done' : '');
+      };
+      setPill('ignacioStatus', d.ignacioDone);
+      setPill('albinaStatus', d.albinaDone);
+      setPill('talkStatus', d.talkDone);
+
+      bindDayField(d, 'dayDateInput', 'date');
+      bindDayField(d, 'ignacioText', 'ignacioText');
+      bindDayField(d, 'ignacioDone', 'ignacioDone', true);
+      bindDayField(d, 'albinaText', 'albinaText');
+      bindDayField(d, 'albinaDone', 'albinaDone', true);
+      bindDayField(d, 'talkNotes', 'talkNotes');
+      bindDayField(d, 'talkDone', 'talkDone', true);
+      bindDayField(d, 'oneLineSummary', 'oneLineSummary');
+      bindDayField(d, 'authorSelect', 'author');
+    }
+
+    function render() {
+      renderTabs();
+      if (currentTab === 'dashboard') {
+        document.getElementById('dashboardView').classList.remove('hidden');
+        document.getElementById('dayView').classList.add('hidden');
+        renderDashboard();
+      } else {
+        const day = state.days.find(x => x.id === currentTab);
+        if (!day) { currentTab = 'dashboard'; return render(); }
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('dayView').classList.remove('hidden');
+        renderDay(day);
+      }
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'TEN_and_TEN_backup.json';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveState();
+          render();
+          alert('기록을 성공적으로 불러왔습니다!');
+        } catch {
+          alert('올바른 JSON 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    render();
+  </script>
+</body>
+</html>
